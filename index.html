@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Shield - PQC Security Scanner Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Quantum Shield</h1>
+            <p>Post-Quantum Cryptography Security Scanner</p>
+            <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        </header>
+
+        <main>
+            <section class="scanner-input">
+                <div class="scanner-header">
+                    <div>
+                        <h2>PQC Readiness Scanner</h2>
+                        <p>Run a simulated crypto audit and quantum risk check for website or API endpoints.</p>
+                    </div>
+                    <span class="demo-badge">Demo Mode</span>
+                </div>
+                <form id="scan-form" role="form" aria-labelledby="scan-heading">
+                    <div class="input-group">
+                        <label for="url-input">Website or API Endpoint:</label>
+                        <input type="url" id="url-input" placeholder="https://your-system.com" required aria-describedby="url-help">
+                        <small id="url-help" class="help-text">Enter a URL or API endpoint for a quick PQC simulation.</small>
+                    </div>
+                    <div class="scan-options">
+                        <label>
+                            <input type="checkbox" id="deep-scan" checked> Deep Crypto Audit
+                        </label>
+                        <label>
+                            <input type="checkbox" id="quantum-threat" checked> Quantum Threat Simulation
+                        </label>
+                    </div>
+                    <button type="submit" id="scan-button" aria-describedby="scan-help">Run PQC Audit</button>
+                    <small id="scan-help" class="help-text">Simulated assessment of MD5/SHA1, TLS, algorithm usage, and PQC readiness.</small>
+                </form>
+            </section>
+
+            <section class="results" id="results-section" style="display: none;">
+                <h2>Scan Results</h2>
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <p id="loading-text">Running PQC analysis...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                <div id="results-content"></div>
+                <div class="results-actions">
+                    <button id="export-json">Export JSON</button>
+                    <button id="export-pdf">Export PDF</button>
+                    <button id="save-scan">Save to History</button>
+                </div>
+            </section>
+
+            <section class="scan-history" id="history-section">
+                <h2>Assessment History</h2>
+                <div id="history-list"></div>
+                <button id="clear-history">Clear History</button>
+            </section>
+
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>Future-Proof Your Security with PQC</h2>
+                    <p>Free open-source crypto audit &amp; agility scanner for quantum readiness. Detect MD5, SHA1, and quantum-vulnerable cryptography in minutes.</p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">99.9%</span>
+                            <span class="stat-label">Quantum Protection</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">PQC Algorithms</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="quantum-diagram">
+                        <div class="quantum-circle"></div>
+                        <div class="pqc-icons">
+                            <div class="pqc-icon">🔐</div>
+                            <div class="pqc-icon">🛡️</div>
+                            <div class="pqc-icon">⚡</div>
+                            <div class="pqc-icon">🔒</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lead-capture">
+                <h2>Get the Full Quantum Risk Report</h2>
+                <p>Leave your details to receive a demo report and learn how to improve your PQC readiness.</p>
+                <form id="lead-form">
+                    <div class="lead-inputs">
+                        <input type="email" id="lead-email" placeholder="Email address" required>
+                        <input type="text" id="lead-company" placeholder="Company (optional)">
+                        <select id="lead-usecase">
+                            <option value="" disabled selected>Select use case</option>
+                            <option value="fintech">Fintech</option>
+                            <option value="blockchain">Blockchain</option>
+                            <option value="enterprise">Enterprise</option>
+                            <option value="security">Security Team</option>
+                        </select>
+                    </div>
+                    <button type="button" id="lead-submit">Request Demo Report</button>
+                    <p id="lead-feedback" class="help-text"></p>
+                </form>
+            </section>
+
+            <section class="features">
+                <h2>Why Choose Quantum Shield?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔬</div>
+                        <h3>Advanced PQC Analysis</h3>
+                        <p>Comprehensive assessment of post-quantum cryptographic implementations across your infrastructure.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Real-time Monitoring</h3>
+                        <p>Continuous monitoring of quantum threat landscapes and automatic vulnerability detection.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Compliance Ready</h3>
+                        <p>Ensure compliance with emerging PQC standards and regulatory requirements.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Future Proof</h3>
+                        <p>Stay ahead of quantum computing threats with proactive security measures.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="pqc-overview">
+                <h2>PQC Algorithm Support</h2>
+                <div class="algorithm-chart">
+                    <canvas id="pqcChart"></canvas>
+                </div>
+                <div class="algorithm-types">
+                    <div class="algorithm-type">
+                        <h3>Key Encapsulation Mechanisms (KEM)</h3>
+                        <ul>
+                            <li>Kyber</li>
+                            <li>SABER</li>
+                            <li>FrodoKEM</li>
+                            <li>NTRU</li>
+                        </ul>
+                    </div>
+                    <div class="algorithm-type">
+                        <h3>Digital Signatures</h3>
+                        <ul>
+                            <li>Dilithium</li>
+                            <li>Falcon</li>
+                            <li>SPHINCS+</li>
+                            <li>XMSS</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <section class="quantum-threats">
+            <h2>Quantum Threats Landscape</h2>
+            <div class="threats-grid">
+                <div class="threat-card">
+                    <h3>Shor's Algorithm</h3>
+                    <p>Breaks traditional RSA and ECC encryption</p>
+                    <div class="threat-level high">High Risk</div>
+                </div>
+                <div class="threat-card">
+                    <h3>Grover's Algorithm</h3>
+                    <p>Reduces symmetric key strength by half</p>
+                    <div class="threat-level medium">Medium Risk</div>
+                </div>
+                <div class="threat-card">
+                    <h3>Harvest Now, Decrypt Later</h3>
+                    <p>Store encrypted data for future decryption</p>
+                    <div class="threat-level high">High Risk</div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quantum Shield</h3>
+                    <p>Leading Post-Quantum Cryptography solutions for the quantum era.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">PQC Standards</a></li>
+                        <li><a href="#">Implementation Guide</a></li>
+                        <li><a href="#">NIST Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Ready to secure your future?<br>Contact our experts today.</p>
+                    <button class="cta-button">Get Started</button>
+                </div>
+            </div>
+            <p>&copy; 2026 Quantum Shield. Protecting against quantum threats.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Scanning Process -->
+    <div id="scan-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-scanning" class="modal-section">
+                <h2>Scanning in Progress</h2>
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p id="modal-loading-text">Running PQC analysis...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="modal-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="modal-results" class="modal-section" style="display: none;">
+                <h2>Scan Results</h2>
+                <div id="modal-results-content"></div>
+                <button id="detailed-results-btn">Detailed Results</button>
+            </div>
+            <div id="modal-detailed" class="modal-section" style="display: none;">
+                <h2>Detailed Scan Results</h2>
+                <div id="modal-detailed-content"></div>
+                <div class="modal-actions">
+                    <button id="save-modal-history-btn">Save to History</button>
+                    <button id="scan-again-btn">Scan Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
